@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Space+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 10, 10, 10;
+  --background-rgb: 255, 255, 255;
+  --accent: #065F46;
+  --muted: #F5F5F3;
+  --border: rgba(10, 10, 10, 0.05);
+
+  /* Standard Spacing Tokens */
+  --site-pad: 3rem;
+  /* 48px */
+  --site-pad-lg: 6rem;
+  /* 96px */
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --site-pad: 6rem;
+    --site-pad-lg: 10rem;
+  }
+}
+
+body {
+  color: var(--foreground-rgb);
+  background: white;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Consistency */
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.font-mono {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 400;
+}
+
+.font-caps {
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.6rem;
+  font-weight: 600;
+}
+
+/* UI Elements */
+.border-subtle {
+  border-color: var(--border);
+}
+
+.bg-subtle {
+  background-color: var(--muted);
+}
+
+/* Grain Overlay */
+.grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.04;
+  background-image: url('https://grain-y.com/images/grain.png');
+}
+
+@layer utilities {
+  .tracking-tightest {
+    letter-spacing: -0.05em;
+  }
+
+  .tracking-widest-xl {
+    letter-spacing: 0.5em;
+  }
+
+  .pad-x {
+    padding-left: var(--site-pad);
+    padding-right: var(--site-pad);
+  }
+
+  .pad-y {
+    padding-top: var(--site-pad-lg);
+    padding-bottom: var(--site-pad-lg);
+  }
+
+  .margin-x {
+    margin-left: var(--site-pad);
+    margin-right: var(--site-pad);
+  }
+}
+
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection */
+::selection {
+  background: var(--foreground-rgb);
+  color: white;
+}
